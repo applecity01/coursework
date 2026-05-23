@@ -37,7 +37,7 @@
             <TextBox Grid.Row="0" Grid.Column="1" Name="txtSurname" Margin="10,8" Height="28" VerticalContentAlignment="Center" TextChanged="txtSurname_TextChanged"/>
 
             <TextBlock Grid.Row="1" Grid.Column="0" Text="Имя:" Margin="10,8" VerticalAlignment="Center" FontSize="14"/>
-            <TextBox Grid.Row="1" Grid.Column="1" Name="txtName" Margin="10,8" Height="28" VerticalContentAlignment="Center"/>
+            <TextBox Grid.Row="1" Grid.Column="1" Name="txtName" Margin="10,8,0,8" Height="28" VerticalContentAlignment="Center" HorizontalAlignment="Left" Width="259"/>
 
             <TextBlock Grid.Row="2" Grid.Column="0" Text="Паспорт:" Margin="10,8" VerticalAlignment="Center" FontSize="14"/>
             <TextBox Grid.Row="2" Grid.Column="1" Name="txtPassport" Margin="10,8" Height="28" VerticalContentAlignment="Center"/>
@@ -51,9 +51,22 @@
 
         <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,15,0,0">
             <Button Name="btnCancel" Content="Отмена" Width="100" Height="32" Margin="0,0,12,0" 
-                    Background="#FFE0E0E0" BorderBrush="{x:Null}"/>
+                    Background="#FFE0E0E0" BorderBrush="{x:Null}" Click="btnCancel_Click"/>
             <Button Name="btnSave" Content="Зарегистрировать" Width="140" Height="32" 
-                    Background="#FF007ACC" Foreground="White" FontWeight="Bold" BorderBrush="{x:Null}"/>
+                    Background="#FF007ACC" Foreground="White" FontWeight="Bold" BorderBrush="{x:Null}" Click="btnSave_Click"/>
         </StackPanel>
+        <TextBlock Name="ErrorMessage" HorizontalAlignment="Center" Margin="0,274,0,0" Grid.Row="1" TextWrapping="Wrap" Text="" VerticalAlignment="Top" Height="34" Width="340" RenderTransformOrigin="0.5,0.5">
+            <TextBlock.RenderTransform>
+                <TransformGroup>
+                    <ScaleTransform ScaleX="1"/>
+                    <SkewTransform/>
+                    <RotateTransform/>
+                    <TranslateTransform/>
+                </TransformGroup>
+            </TextBlock.RenderTransform>
+        </TextBlock>
+        <TextBlock Name="SurnameError" HorizontalAlignment="Left" Height="12" Margin="92,32,0,0" Grid.Row="1" TextWrapping="Wrap" Text="" VerticalAlignment="Top" Width="258"/>
+        <TextBlock FontSize="9" Foreground="Red" Name="NameError" HorizontalAlignment="Left" Height="12" Margin="92,86,0,0" Grid.Row="1" TextWrapping="Wrap" Text="Ошибка:" VerticalAlignment="Top" Width="258"/>
     </Grid>
+    
 </Window>
